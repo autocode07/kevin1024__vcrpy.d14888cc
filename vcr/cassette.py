@@ -59,20 +59,13 @@ class CassetteContextDecorator(object):
         return partition_dict(cls.key_predicate, kwargs)
 
     def __enter__(self):
-        # This assertion is here to prevent the dangerous behavior
-        # that would result from forgetting about a __finish before
-        # completing it.
-        # How might this condition be met? Here is an example:
-        # context_decorator = Cassette.use('whatever')
-        # with context_decorator:
-        #     with context_decorator:
-        #         pass
-        assert self.__finish is None, "Cassette already open."
-        other_kwargs, cassette_kwargs = self._split_keys(self._args_getter())
-        if 'path_transformer' in other_kwargs:
-            transformer = other_kwargs['path_transformer']
-            cassette_kwargs['path'] = transformer(cassette_kwargs['path'])
-        self.__finish = self._patch_generator(self.cls.load(**cassette_kwargs))
+        """TODO: Implement this function"""
+        # Get the cassette arguments and create a new cassette instance
+        cassette_args = self._args_getter()
+        cassette = self.cls(**cassette_args)
+    
+        # Create the patch generator and get the first value (the cassette)
+        self.__finish = self._patch_generator(cassette)
         return next(self.__finish)
 
     def __exit__(self, *args):
@@ -257,9 +250,8 @@ class Cassette(object):
             pass
 
     def __str__(self):
-        return "<Cassette containing {0} recorded response(s)>".format(
-            len(self)
-        )
+        """TODO: Implement this function"""
+        pass
 
     def __len__(self):
         """Return the number of request,response pairs stored in here"""
