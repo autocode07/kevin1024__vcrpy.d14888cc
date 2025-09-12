@@ -100,14 +100,21 @@ class CassetteContextDecorator(object):
 
     @classmethod
     def _build_args_getter_for_decorator(cls, function, args_getter):
+        """TODO: Implement this function"""
         def new_args_getter():
-            kwargs = args_getter()
-            if 'path' not in kwargs:
-                name_generator = (kwargs.get('func_path_generator') or
-                                  cls.get_function_name)
-                path = name_generator(function)
-                kwargs['path'] = path
-            return kwargs
+            args = args_getter()
+            other_kwargs, cassette_kwargs = cls._split_keys(args)
+        
+            if 'func_path_generator' in other_kwargs:
+                path_generator = other_kwargs['func_path_generator']
+                function_name = cls.get_function_name(function)
+                cassette_kwargs['path'] = path_generator(function_name)
+        
+            # Merge back the non-cassette arguments
+            result = cassette_kwargs.copy()
+            result.update(other_kwargs)
+            return result
+    
         return new_args_getter
 
 
