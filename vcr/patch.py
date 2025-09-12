@@ -133,7 +133,9 @@ class CassettePatcherBuilder(object):
                     bases, dict(cassette=self._cassette))
 
     @_build_patchers_from_mock_triples_decorator
+    @_build_patchers_from_mock_triples_decorator
     def _httplib(self):
+        """TODO: Implement this function"""
         yield httplib, 'HTTPConnection', VCRHTTPConnection
         yield httplib, 'HTTPSConnection', VCRHTTPSConnection
 

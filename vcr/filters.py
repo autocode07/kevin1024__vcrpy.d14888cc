@@ -18,13 +18,29 @@ def remove_headers(request, headers_to_remove):
 
 
 def remove_query_parameters(request, query_parameters_to_remove):
-    query = request.query
-    new_query = [(k, v) for (k, v) in query
-                 if k not in query_parameters_to_remove]
-    if len(new_query) != len(query):
-        uri_parts = list(urlparse(request.uri))
-        uri_parts[4] = urlencode(new_query)
-        request.uri = urlunparse(uri_parts)
+    """TODO: Implement this function"""
+    parsed_url = urlparse(request.url)
+    
+    if parsed_url.query:
+        # Parse existing query parameters
+        query_params = []
+        for param in parsed_url.query.split('&'):
+            if '=' in param:
+                key, value = param.split('=', 1)
+            else:
+                key, value = param, ''
+            
+            # Only keep parameters that are not in the removal list
+            if key not in query_parameters_to_remove:
+                query_params.append(param)
+        
+        # Reconstruct the query string
+        new_query = '&'.join(query_params)
+        
+        # Rebuild the URL with the filtered query string
+        new_parsed_url = parsed_url._replace(query=new_query)
+        request.url = urlunparse(new_parsed_url)
+    
     return request
 
 
