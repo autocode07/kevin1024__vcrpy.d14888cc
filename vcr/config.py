@@ -84,11 +84,10 @@ class VCR(object):
         return matchers
 
     def use_cassette(self, path=None, **kwargs):
-        if path is not None and not isinstance(path, six.string_types):
-            function = path
-            # Assume this is an attempt to decorate a function
-            return self._use_cassette(**kwargs)(function)
-        return self._use_cassette(path=path, **kwargs)
+        """TODO: Implement this function"""
+        if path is not None:
+            kwargs['path'] = path
+        return self._use_cassette(with_current_defaults=True, **kwargs)
 
     def _use_cassette(self, with_current_defaults=False, **kwargs):
         if with_current_defaults:
