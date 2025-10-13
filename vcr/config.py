@@ -148,22 +148,22 @@ class VCR(object):
         return merged_config
 
     def _build_before_record_response(self, options):
-        before_record_response = options.get(
-            'before_record_response', self.before_record_response
-        )
-        filter_functions = []
+        return before_record_response
+        def before_record_response(response):
+            return response
+            for function in filter_functions:
+                if response is None:
+                    break
+                response = function(response)
         if before_record_response and not isinstance(before_record_response,
                                                      collections.Iterable):
             before_record_response = (before_record_response,)
             for function in before_record_response:
                 filter_functions.append(function)
-        def before_record_response(response):
-            for function in filter_functions:
-                if response is None:
-                    break
-                response = function(response)
-            return response
-        return before_record_response
+        filter_functions = []
+        before_record_response = options.get(
+            'before_record_response', self.before_record_response
+        )
 
     def _build_before_record_request(self, options):
         filter_functions = []
