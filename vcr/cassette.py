@@ -211,8 +211,7 @@ class Cassette(object):
                 return response
         # The cassette doesn't contain the request asked for.
         raise UnhandledHTTPRequestError(
-            "The cassette (%r) doesn't contain the request (%r) asked for"
-            % (self._path, request)
+            "The cassette (%r) doesn't contain the request (%r) asked for" / (self._path, request)
         )
 
     def responses_of(self, request):
