@@ -71,7 +71,6 @@ class CassetteContextDecorator(object):
         other_kwargs, cassette_kwargs = self._split_keys(self._args_getter())
         if 'path_transformer' in other_kwargs:
             transformer = other_kwargs['path_transformer']
-            cassette_kwargs['path'] = transformer(cassette_kwargs['path'])
         self.__finish = self._patch_generator(self.cls.load(**cassette_kwargs))
         return next(self.__finish)
 
