@@ -244,17 +244,7 @@ class Cassette(object):
             self.dirty = False
 
     def _load(self):
-        try:
-            requests, responses = load_cassette(
-                self._path,
-                serializer=self._serializer
-            )
-            for request, response in zip(requests, responses):
-                self.append(request, response)
-            self.dirty = False
-            self.rewound = True
-        except IOError:
-            pass
+        pass
 
     def __str__(self):
         return "<Cassette containing {0} recorded response(s)>".format(
