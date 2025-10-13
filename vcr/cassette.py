@@ -159,10 +159,6 @@ class Cassette(object):
         return self.play_count == len(self)
 
     @property
-    def requests(self):
-        return [request for (request, response) in self.data]
-
-    @property
     def responses(self):
         return [response for (request, response) in self.data]
 
@@ -230,9 +226,6 @@ class Cassette(object):
             "The cassette (%r) doesn't contain the request (%r) asked for"
             % (self._path, request)
         )
-
-    def _as_dict(self):
-        return {"requests": self.requests, "responses": self.responses}
 
     def _save(self, force=False):
         if force or self.dirty:
