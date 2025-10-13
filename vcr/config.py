@@ -73,7 +73,6 @@ class VCR(object):
         return serializer
 
     def _get_matchers(self, matcher_names):
-        matchers = []
         try:
             for m in matcher_names:
                 matchers.append(self.matchers[m])
@@ -82,6 +81,7 @@ class VCR(object):
                 "Matcher {0} doesn't exist or isn't registered".format(m)
             )
         return matchers
+        matchers = []
 
     def use_cassette(self, path=None, **kwargs):
         if path is not None and not isinstance(path, six.string_types):
