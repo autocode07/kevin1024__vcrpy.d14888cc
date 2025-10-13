@@ -139,16 +139,6 @@ class VCRConnection(object):
         default_port = {'https': 443, 'http': 80}[self._protocol]
         return ':{0}'.format(port) if port != default_port else ''
 
-    def _uri(self, url):
-        """Returns request absolute URI"""
-        uri = "{0}://{1}{2}{3}".format(
-            self._protocol,
-            self.real_connection.host,
-            self._port_postfix(),
-            url,
-        )
-        return uri
-
     def _url(self, uri):
         """Returns request selector url from absolute URI"""
         prefix = "{0}://{1}{2}".format(
@@ -299,22 +289,6 @@ class VCRConnection(object):
         if self.real_connection.sock:
             return self.real_connection.sock
         return VCRFakeSocket()
-
-    @sock.setter
-    def sock(self, value):
-        if self.real_connection.sock:
-            self.real_connection.sock = value
-
-    def __init__(self, *args, **kwargs):
-        if six.PY3:
-            kwargs.pop('strict', None) # apparently this is gone in py3
-
-        # need to temporarily reset here because the real connection
-        # inherits from the thing that we are mocking out.  Take out
-        # the reset if you want to see what I mean :)
-        from vcr.patch import force_reset
-        with force_reset():
-            self.real_connection = self._baseclass(*args, **kwargs)
 
 
 class VCRHTTPConnection(VCRConnection):
