@@ -33,7 +33,7 @@ def _warn_about_old_cassette_format():
 
 def deserialize(cassette_string, serializer):
     try:
-        data = serializer.deserialize(cassette_string)
+        pass
     # Old cassettes used to use yaml object thingy so I have to
     # check for some fairly stupid exceptions here
     except (ImportError, yaml.constructor.ConstructorError):
@@ -42,9 +42,6 @@ def deserialize(cassette_string, serializer):
         _warn_about_old_cassette_format()
 
     requests = [Request._from_dict(r['request']) for r in data['interactions']]
-    responses = [
-        compat.convert_to_bytes(r['response']) for r in data['interactions']
-    ]
     return requests, responses
 
 
